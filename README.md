@@ -10,7 +10,7 @@ An innovative 2D puzzle-platformer built from scratch in vanilla HTML5 Canvas, m
 
 ---
 
-## 🎮 Core Game Mechanics
+## Core Game Mechanics
 
 - **Instantaneous Temporal Shift (`SPACE`):**
   - Shift between the **Ancient Era** (crumbling stone monoliths, mossy ledges, acidic bogs) and the **Cyber Era** (high-tech alloy walkways, laser security barriers, and kinetic gravity pads).
@@ -27,7 +27,7 @@ An innovative 2D puzzle-platformer built from scratch in vanilla HTML5 Canvas, m
 
 ---
 
-## 🕹️ Controls
+## Controls
 
 | Key | Action |
 |---|---|
@@ -38,7 +38,7 @@ An innovative 2D puzzle-platformer built from scratch in vanilla HTML5 Canvas, m
 
 ---
 
-## 🗺️ Levels Overview
+## Levels Overview
 
 1. **Level 1: Temporal Awakening** – Introduction to dimension shifting across crumbling voids.
 2. **Level 2: The Sunken Canyon** – Mid-air momentum leaps across acidic chasms and plasma floors.
@@ -48,7 +48,7 @@ An innovative 2D puzzle-platformer built from scratch in vanilla HTML5 Canvas, m
 
 ---
 
-## 🚀 Running the Game
+## Running the Game
 
 No dependencies or build steps required! Simply open `index.html` in any modern web browser:
 
@@ -69,7 +69,7 @@ Or deploy directly to **GitHub Pages**, **Vercel**, or **Netlify** with zero con
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 ```
 ChronoCraft-Game/
@@ -83,6 +83,6 @@ ChronoCraft-Game/
 
 ---
 
-## 📜 License
+## License
 
 MIT License © [Priyanshi Panja](https://github.com/priyanshipanja)
