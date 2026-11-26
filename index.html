@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoCraft: Temporal Shift – 2D Dimension-Shifting Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Top HUD Bar -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="stat-badge era-badge" id="era-indicator">
+          <span class="era-icon">🏛️</span>
+          <span class="era-name" id="era-text">ANCIENT ERA</span>
+        </div>
+        <div class="stat-badge timer-badge">
+          <span class="label">SHIFT COOLDOWN:</span>
+          <div class="cooldown-bar-outer">
+            <div id="cooldown-fill" class="cooldown-bar-inner"></div>
+          </div>
+          <span id="cooldown-ready-text">READY (SPACE)</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <h1 class="game-logo">CHRONO<span>CRAFT</span></h1>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-badge shards-badge">
+          <span class="label">CHRONO SHARDS:</span>
+          <span id="shard-count">0 / 3</span>
+        </div>
+        <div class="stat-badge death-badge">
+          <span class="label">DEATHS:</span>
+          <span id="death-count">0</span>
+        </div>
+        <div class="stat-badge level-badge">
+          <span class="label">LEVEL:</span>
+          <span id="level-indicator">1 / 5</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas Container -->
+    <div id="canvas-container">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <!-- Overlay screens -->
+      <div id="start-overlay" class="overlay active">
+        <div class="dialog-card">
+          <div class="dialog-icon">⏳</div>
+          <h2>CHRONOCRAFT: TEMPORAL SHIFT</h2>
+          <p class="tagline">Manipulate time. Bridge two eras. Repair the shattered timeline.</p>
+          
+          <div class="instructions-grid">
+            <div class="inst-item">
+              <span class="key-badge">A / D</span> or <span class="key-badge">← / →</span>
+              <span class="inst-desc">Move Left / Right</span>
+            </div>
+            <div class="inst-item">
+              <span class="key-badge">W</span> / <span class="key-badge">↑</span>
+              <span class="inst-desc">Jump & Wall Climb</span>
+            </div>
+            <div class="inst-item">
+              <span class="key-badge">SPACE</span>
+              <span class="inst-desc">Shift Timeline (Ancient ↔ Modern)</span>
+            </div>
+            <div class="inst-item">
+              <span class="key-badge">R</span>
+              <span class="inst-desc">Quick Respawn</span>
+            </div>
+          </div>
+
+          <div class="mechanics-callout">
+            <p><strong>Temporal Principle:</strong> Ancient stone ruins crumble into air over millenia, while ancient rivers evaporate to reveal modern metallic structures and energy lifts. Shift dimensions in mid-air to traverse otherwise impassable voids!</p>
+          </div>
+
+          <button id="btn-start" class="btn-primary">BEGIN CHRONO TRAVEL</button>
+        </div>
+      </div>
+
+      <div id="victory-overlay" class="overlay hidden">
+        <div class="dialog-card victory-card">
+          <div class="dialog-icon">🏆</div>
+          <h2>TIMELINE STABILIZED!</h2>
+          <p class="tagline">You retrieved all Chrono Shards and synchronized both temporal realities.</p>
+          <div class="stats-summary">
+            <div class="summary-box">
+              <span class="sub-label">TOTAL SHARDS</span>
+              <span id="final-shards" class="sub-val">15 / 15</span>
+            </div>
+            <div class="summary-box">
+              <span class="sub-label">TOTAL RESPAWNS</span>
+              <span id="final-deaths" class="sub-val">0</span>
+            </div>
+            <div class="summary-box">
+              <span class="sub-label">FINAL RANK</span>
+              <span id="final-rank" class="sub-val">CHRONO MASTER</span>
+            </div>
+          </div>
+          <button id="btn-restart" class="btn-primary">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Audio & Controls Footnote -->
+    <footer id="controls-footer">
+      <span>💡 Pro Tip: Time-shifting preserves your horizontal & vertical momentum. Jump in Ancient and shift mid-flight!</span>
+      <div class="audio-toggle">
+        <button id="btn-audio" class="btn-subtle">🔊 Sound: ON</button>
+        <button id="btn-particles" class="btn-subtle">✨ FX: High</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

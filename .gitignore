@@ -1,0 +1,9 @@
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & logs
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,347 @@
+/* ==========================================================================
+   ChronoCraft: Temporal Shift - Modern Developer Styling
+   ========================================================================== */
+
+:root {
+  --bg-dark: #090D16;
+  --panel-bg: #111827;
+  --panel-border: #1F2937;
+  --text-main: #F3F4F6;
+  --text-muted: #9CA3AF;
+
+  /* Ancient Era Theme */
+  --ancient-primary: #D97706;
+  --ancient-glow: #F59E0B;
+  --ancient-bg: #451A03;
+
+  /* Modern Cyber Era Theme */
+  --modern-primary: #06B6D4;
+  --modern-glow: #22D3EE;
+  --modern-bg: #083344;
+
+  --accent-purple: #8B5CF6;
+  --danger: #EF4444;
+  --success: #10B981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#game-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 960px;
+  max-width: 98vw;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   HUD Header
+   ========================================================================== */
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #0B0F19;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+
+.game-logo span {
+  color: var(--modern-glow);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #172033;
+  border: 1px solid #1E293B;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.era-badge {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--ancient-primary);
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.2);
+}
+
+.era-badge.modern {
+  border-color: var(--modern-primary);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+}
+
+.era-badge.modern .era-name {
+  color: var(--modern-glow);
+}
+
+.era-name {
+  color: var(--ancient-glow);
+}
+
+.cooldown-bar-outer {
+  width: 60px;
+  height: 8px;
+  background: #0F172A;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.cooldown-bar-inner {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ancient-glow), var(--modern-glow));
+  transition: width 0.1s linear;
+}
+
+#cooldown-ready-text {
+  font-size: 10px;
+  color: var(--success);
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   Canvas & Overlays
+   ========================================================================== */
+#canvas-container {
+  position: relative;
+  width: 960px;
+  height: 540px;
+  background: #000000;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 22, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dialog-card {
+  max-width: 580px;
+  background: #111827;
+  border: 1px solid #374151;
+  padding: 32px 36px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.dialog-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.dialog-card h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.instructions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.inst-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1F2937;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+}
+
+.key-badge {
+  background: #374151;
+  color: #FFFFFF;
+  font-family: monospace;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  border-bottom: 2px solid #1F2937;
+}
+
+.inst-desc {
+  font-size: 12px;
+  color: #D1D5DB;
+}
+
+.mechanics-callout {
+  background: #1E293B;
+  border-left: 3px solid var(--modern-glow);
+  padding: 12px 16px;
+  text-align: left;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: #94A3B8;
+  line-height: 1.5;
+}
+
+.mechanics-callout strong {
+  color: #F8FAFC;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ancient-primary), var(--modern-primary));
+  color: #FFFFFF;
+  border: none;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 14px 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.15s ease, filter 0.2s ease;
+  box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Victory Summary */
+.stats-summary {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.summary-box {
+  background: #1F2937;
+  padding: 14px 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #374151;
+}
+
+.sub-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.sub-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--modern-glow);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+#controls-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #0B0F19;
+  border-top: 1px solid var(--panel-border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn-subtle {
+  background: #1F2937;
+  color: #D1D5DB;
+  border: 1px solid #374151;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-subtle:hover {
+  background: #374151;
+  color: #FFFFFF;
+}
+
+.audio-toggle {
+  display: flex;
+  gap: 8px;
+}
